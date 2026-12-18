@@ -1,0 +1,30 @@
+# 실행 시각: 2026-12-18 17:02:05
+설정: {'name': None, 'strategy': 'partial', 'aug': 'strong', 'n_train': 40, 'n_valid': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 0} | 장치: mps
+이미지 수: Train 160 | Validation 160 | Test 4000
+학습 파라미터 수: 8,395,780
+Epoch  1 | Train Loss 0.9393 Acc  65.6% | Validation Loss 1.0442 Acc  53.8%
+Epoch  2 | Train Loss 0.7457 Acc  65.6% | Validation Loss 0.9477 Acc  56.2%
+Epoch  3 | Train Loss 0.6756 Acc  66.9% | Validation Loss 0.9577 Acc  54.4%
+Epoch  4 | Train Loss 0.3973 Acc  85.6% | Validation Loss 0.7478 Acc  69.4%
+Epoch  5 | Train Loss 0.2655 Acc  92.5% | Validation Loss 0.6616 Acc  76.2%
+Epoch  6 | Train Loss 0.1891 Acc  95.6% | Validation Loss 0.6114 Acc  76.9%
+Epoch  7 | Train Loss 0.1409 Acc  98.1% | Validation Loss 0.6104 Acc  76.9%
+Epoch  8 | Train Loss 0.1231 Acc  98.1% | Validation Loss 0.6445 Acc  75.0%
+Epoch  9 | Train Loss 0.0842 Acc  99.4% | Validation Loss 0.6213 Acc  78.1%
+Epoch 10 | Train Loss 0.0589 Acc 100.0% | Validation Loss 0.5970 Acc  77.5%
+Epoch 11 | Train Loss 0.0479 Acc 100.0% | Validation Loss 0.6000 Acc  78.1%
+Epoch 12 | Train Loss 0.0382 Acc 100.0% | Validation Loss 0.6040 Acc  76.2%
+Epoch 13 | Train Loss 0.0333 Acc 100.0% | Validation Loss 0.6080 Acc  75.0%
+Epoch 14 | Train Loss 0.0305 Acc 100.0% | Validation Loss 0.6153 Acc  76.2%
+Epoch 15 | Train Loss 0.0258 Acc 100.0% | Validation Loss 0.6215 Acc  76.9%
+Epoch 16 | Train Loss 0.0222 Acc 100.0% | Validation Loss 0.6253 Acc  75.0%
+Epoch 17 | Train Loss 0.0190 Acc 100.0% | Validation Loss 0.6244 Acc  76.2%
+Epoch 18 | Train Loss 0.0172 Acc 100.0% | Validation Loss 0.6358 Acc  76.2%
+Epoch 19 | Train Loss 0.0195 Acc 100.0% | Validation Loss 0.6618 Acc  75.0%
+Epoch 20 | Train Loss 0.0249 Acc 100.0% | Validation Loss 0.6896 Acc  75.0%
+Early Stopping: 20 Epoch (최적 Epoch 10)
+train      Loss 0.0589 | 정확도 100.00%
+validation Loss 0.5970 | 정확도 77.50%
+test       Loss 0.6271 | 정확도 76.75%
+Train-Validation 정확도 격차: 22.50%p | 소요 시간 24초
+저장: figures/tl_curves_partial_strong.png, reports/results/tl_partial_strong.json

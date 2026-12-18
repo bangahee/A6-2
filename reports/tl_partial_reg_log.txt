@@ -1,0 +1,27 @@
+# 실행 시각: 2026-12-18 17:02:31
+설정: {'name': 'partial_reg', 'strategy': 'partial', 'aug': 'basic', 'n_train': 40, 'n_valid': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.01, 'dropout': 0.5, 'seed': 0} | 장치: mps
+이미지 수: Train 160 | Validation 160 | Test 4000
+학습 파라미터 수: 8,395,780
+Epoch  1 | Train Loss 0.8328 Acc  76.2% | Validation Loss 1.0439 Acc  53.8%
+Epoch  2 | Train Loss 0.4409 Acc  90.6% | Validation Loss 0.8084 Acc  68.8%
+Epoch  3 | Train Loss 0.2485 Acc  98.8% | Validation Loss 0.7075 Acc  71.2%
+Epoch  4 | Train Loss 0.1401 Acc  99.4% | Validation Loss 0.6641 Acc  72.5%
+Epoch  5 | Train Loss 0.0789 Acc 100.0% | Validation Loss 0.6400 Acc  73.8%
+Epoch  6 | Train Loss 0.0447 Acc 100.0% | Validation Loss 0.6106 Acc  75.6%
+Epoch  7 | Train Loss 0.0259 Acc 100.0% | Validation Loss 0.5874 Acc  75.6%
+Epoch  8 | Train Loss 0.0174 Acc 100.0% | Validation Loss 0.5901 Acc  74.4%
+Epoch  9 | Train Loss 0.0124 Acc 100.0% | Validation Loss 0.5947 Acc  75.6%
+Epoch 10 | Train Loss 0.0091 Acc 100.0% | Validation Loss 0.5974 Acc  76.2%
+Epoch 11 | Train Loss 0.0072 Acc 100.0% | Validation Loss 0.6017 Acc  76.2%
+Epoch 12 | Train Loss 0.0058 Acc 100.0% | Validation Loss 0.6051 Acc  76.2%
+Epoch 13 | Train Loss 0.0046 Acc 100.0% | Validation Loss 0.6067 Acc  75.6%
+Epoch 14 | Train Loss 0.0039 Acc 100.0% | Validation Loss 0.6053 Acc  76.9%
+Epoch 15 | Train Loss 0.0034 Acc 100.0% | Validation Loss 0.6058 Acc  76.9%
+Epoch 16 | Train Loss 0.0030 Acc 100.0% | Validation Loss 0.6064 Acc  76.2%
+Epoch 17 | Train Loss 0.0026 Acc 100.0% | Validation Loss 0.6079 Acc  75.6%
+Early Stopping: 17 Epoch (최적 Epoch 7)
+train      Loss 0.0259 | 정확도 100.00%
+validation Loss 0.5874 | 정확도 75.62%
+test       Loss 0.5737 | 정확도 78.10%
+Train-Validation 정확도 격차: 24.38%p | 소요 시간 21초
+저장: figures/tl_curves_partial_reg.png, reports/results/tl_partial_reg.json
