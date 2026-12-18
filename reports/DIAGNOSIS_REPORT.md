@@ -32,7 +32,7 @@ Train Loss는 Validation과 **같은 조건**(Dropout·증강 끔)으로 측정�
 
 ### High Variance에 대한 해결 전략과 결과 (`partial` 기준)
 
-**평가 원칙:** 처방을 비교하고 고르는 데는 **Validation만** 사용하고, Test는 최종 모델을 정한 뒤 성과를 측정하는 데 **한 번만** 사용합니다. Test 점수를 보고 처방을 고르면 Test가 사실상 학습 과정에 들어가 최종 성능이 부풀려지기 때문입니다.
+**평가 원칙:** 처방을 비교하고 고르는 데는 **Validation만** 사용합니다. Test 점수를 보고 처방을 고르면 Test가 사실상 학습 과정에 들어가 최종 성능이 부풀려지기 때문입니다. `train_transfer.py`는 학습이 끝나면 **모든 후보 모델**을 Test 세트로도 평가해 로그(`reports/tl_*_log.txt`)와 결과 파일에 저장합니다. 하지만 최종 모델 **선택**에는 Validation 지표만 사용했고, Test 점수는 선택이 끝난 뒤 성과를 보고하고 해석하는 데만 씁니다. 그래서 아래 표에는 후보별 Test 열을 넣지 않았습니다.
 
 | 실험 | 처방 | Validation Loss | Validation 정확도 | Train−Validation 격차 |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ Train Loss는 Validation과 **같은 조건**(Dropout·증강 끔)으로 측정�
 
 **선택:** Validation Loss가 가장 낮은 `partial_color`를 최종 모델로 정했습니다.
 
-**최종 Test 측정 (1회):** 기준 `partial` 78.50% → 최종 `partial_color` **78.85%** (+0.35%p).
+**최종 Test 성능 보고:** 기준 `partial` 78.50% → 최종 `partial_color` **78.85%** (+0.35%p).
 
 * 단일 시드에서 color와 crop의 Validation Loss 차이가 0.001뿐이라 시드 3개로 다시 비교했습니다. 평균 Validation Loss는 color 0.524 < 기준 0.536 = crop 0.536으로, 선택은 그대로 `partial_color`입니다. 3개 시드 평균 Test 정확도는 78.11% → 78.44%(+0.33%p)로 시드 표준편차(1.4~1.7%p)보다 작습니다.
 * 오차 분석에서 가장 많은 원인은 배경/잡음(41.7%)이었고 '어두운 조명'은 6.7%뿐이었습니다. 태그가 가리킨 crop 증강은 Validation에서 효과가 없었습니다. 자세한 내용은 `ERROR_ANALYSIS.md` 7절에 있습니다.
