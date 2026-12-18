@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# CIFAR-10(~170 MB)과 사전학습 가중치는 첫 실행 시 다운로드되므로 커밋하지 않음
+datasets/
+checkpoints/
