@@ -1,0 +1,85 @@
+# 실행 시각: 2026-12-18 17:04:04
+설정: {'name': 'freeze_linear_probe_n10_s1', 'strategy': 'linear_probe', 'aug': 'basic', 'n_train': 10, 'n_valid': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 1} | 장치: mps
+이미지 수: Train 40 | Validation 160 | Test 4000
+학습 파라미터 수: 2,052
+Epoch  1 | Train Loss 1.4965 Acc   7.5% | Validation Loss 1.4556 Acc  23.8%
+Epoch  2 | Train Loss 1.4485 Acc  22.5% | Validation Loss 1.4328 Acc  30.0%
+Epoch  3 | Train Loss 1.3974 Acc  40.0% | Validation Loss 1.4183 Acc  31.9%
+Epoch  4 | Train Loss 1.3181 Acc  42.5% | Validation Loss 1.3832 Acc  32.5%
+Epoch  5 | Train Loss 1.2254 Acc  45.0% | Validation Loss 1.3335 Acc  35.0%
+Epoch  6 | Train Loss 1.1405 Acc  55.0% | Validation Loss 1.2871 Acc  38.8%
+Epoch  7 | Train Loss 1.0552 Acc  62.5% | Validation Loss 1.2359 Acc  40.0%
+Epoch  8 | Train Loss 0.9777 Acc  72.5% | Validation Loss 1.1907 Acc  46.2%
+Epoch  9 | Train Loss 0.9107 Acc  70.0% | Validation Loss 1.1529 Acc  49.4%
+Epoch 10 | Train Loss 0.8546 Acc  80.0% | Validation Loss 1.1214 Acc  48.8%
+Epoch 11 | Train Loss 0.8056 Acc  82.5% | Validation Loss 1.0933 Acc  50.0%
+Epoch 12 | Train Loss 0.7608 Acc  85.0% | Validation Loss 1.0693 Acc  53.8%
+Epoch 13 | Train Loss 0.7186 Acc  87.5% | Validation Loss 1.0445 Acc  55.6%
+Epoch 14 | Train Loss 0.6785 Acc  87.5% | Validation Loss 1.0216 Acc  56.9%
+Epoch 15 | Train Loss 0.6409 Acc  92.5% | Validation Loss 0.9990 Acc  56.9%
+Epoch 16 | Train Loss 0.6065 Acc  92.5% | Validation Loss 0.9765 Acc  59.4%
+Epoch 17 | Train Loss 0.5754 Acc  92.5% | Validation Loss 0.9577 Acc  62.5%
+Epoch 18 | Train Loss 0.5475 Acc  90.0% | Validation Loss 0.9417 Acc  62.5%
+Epoch 19 | Train Loss 0.5225 Acc  90.0% | Validation Loss 0.9276 Acc  62.5%
+Epoch 20 | Train Loss 0.5009 Acc  90.0% | Validation Loss 0.9164 Acc  64.4%
+Epoch 21 | Train Loss 0.4796 Acc  90.0% | Validation Loss 0.9071 Acc  64.4%
+Epoch 22 | Train Loss 0.4578 Acc  90.0% | Validation Loss 0.8978 Acc  61.9%
+Epoch 23 | Train Loss 0.4373 Acc  92.5% | Validation Loss 0.8922 Acc  59.4%
+Epoch 24 | Train Loss 0.4202 Acc  92.5% | Validation Loss 0.8892 Acc  60.0%
+Epoch 25 | Train Loss 0.4058 Acc  95.0% | Validation Loss 0.8895 Acc  58.8%
+Epoch 26 | Train Loss 0.3938 Acc  97.5% | Validation Loss 0.8909 Acc  58.8%
+Epoch 27 | Train Loss 0.3789 Acc  97.5% | Validation Loss 0.8817 Acc  60.0%
+Epoch 28 | Train Loss 0.3606 Acc  97.5% | Validation Loss 0.8628 Acc  63.1%
+Epoch 29 | Train Loss 0.3441 Acc  97.5% | Validation Loss 0.8440 Acc  64.4%
+Epoch 30 | Train Loss 0.3310 Acc  95.0% | Validation Loss 0.8288 Acc  66.9%
+Epoch 31 | Train Loss 0.3209 Acc  97.5% | Validation Loss 0.8197 Acc  66.9%
+Epoch 32 | Train Loss 0.3131 Acc  97.5% | Validation Loss 0.8156 Acc  67.5%
+Epoch 33 | Train Loss 0.3049 Acc  97.5% | Validation Loss 0.8120 Acc  68.8%
+Epoch 34 | Train Loss 0.2931 Acc 100.0% | Validation Loss 0.8076 Acc  68.1%
+Epoch 35 | Train Loss 0.2792 Acc 100.0% | Validation Loss 0.8041 Acc  68.1%
+Epoch 36 | Train Loss 0.2676 Acc 100.0% | Validation Loss 0.8051 Acc  66.9%
+Epoch 37 | Train Loss 0.2597 Acc  97.5% | Validation Loss 0.8079 Acc  65.0%
+Epoch 38 | Train Loss 0.2534 Acc  97.5% | Validation Loss 0.8097 Acc  64.4%
+Epoch 39 | Train Loss 0.2458 Acc  97.5% | Validation Loss 0.8061 Acc  64.4%
+Epoch 40 | Train Loss 0.2373 Acc  97.5% | Validation Loss 0.7988 Acc  65.6%
+Epoch 41 | Train Loss 0.2280 Acc 100.0% | Validation Loss 0.7895 Acc  65.6%
+Epoch 42 | Train Loss 0.2188 Acc 100.0% | Validation Loss 0.7805 Acc  68.1%
+Epoch 43 | Train Loss 0.2116 Acc 100.0% | Validation Loss 0.7756 Acc  68.1%
+Epoch 44 | Train Loss 0.2055 Acc 100.0% | Validation Loss 0.7720 Acc  66.2%
+Epoch 45 | Train Loss 0.2007 Acc 100.0% | Validation Loss 0.7685 Acc  66.9%
+Epoch 46 | Train Loss 0.1961 Acc 100.0% | Validation Loss 0.7685 Acc  68.1%
+Epoch 47 | Train Loss 0.1902 Acc 100.0% | Validation Loss 0.7709 Acc  66.9%
+Epoch 48 | Train Loss 0.1847 Acc 100.0% | Validation Loss 0.7746 Acc  67.5%
+Epoch 49 | Train Loss 0.1786 Acc 100.0% | Validation Loss 0.7748 Acc  66.9%
+Epoch 50 | Train Loss 0.1723 Acc 100.0% | Validation Loss 0.7715 Acc  67.5%
+Epoch 51 | Train Loss 0.1670 Acc 100.0% | Validation Loss 0.7684 Acc  67.5%
+Epoch 52 | Train Loss 0.1622 Acc 100.0% | Validation Loss 0.7659 Acc  68.1%
+Epoch 53 | Train Loss 0.1576 Acc 100.0% | Validation Loss 0.7636 Acc  68.1%
+Epoch 54 | Train Loss 0.1535 Acc 100.0% | Validation Loss 0.7633 Acc  68.8%
+Epoch 55 | Train Loss 0.1496 Acc 100.0% | Validation Loss 0.7675 Acc  66.9%
+Epoch 56 | Train Loss 0.1468 Acc 100.0% | Validation Loss 0.7739 Acc  65.6%
+Epoch 57 | Train Loss 0.1439 Acc 100.0% | Validation Loss 0.7768 Acc  65.6%
+Epoch 58 | Train Loss 0.1400 Acc 100.0% | Validation Loss 0.7731 Acc  65.6%
+Epoch 59 | Train Loss 0.1358 Acc 100.0% | Validation Loss 0.7676 Acc  66.2%
+Epoch 60 | Train Loss 0.1320 Acc 100.0% | Validation Loss 0.7600 Acc  66.9%
+Epoch 61 | Train Loss 0.1284 Acc 100.0% | Validation Loss 0.7514 Acc  69.4%
+Epoch 62 | Train Loss 0.1253 Acc 100.0% | Validation Loss 0.7454 Acc  69.4%
+Epoch 63 | Train Loss 0.1226 Acc 100.0% | Validation Loss 0.7413 Acc  68.1%
+Epoch 64 | Train Loss 0.1201 Acc 100.0% | Validation Loss 0.7373 Acc  69.4%
+Epoch 65 | Train Loss 0.1178 Acc 100.0% | Validation Loss 0.7354 Acc  68.1%
+Epoch 66 | Train Loss 0.1153 Acc 100.0% | Validation Loss 0.7363 Acc  68.8%
+Epoch 67 | Train Loss 0.1129 Acc 100.0% | Validation Loss 0.7404 Acc  66.9%
+Epoch 68 | Train Loss 0.1109 Acc 100.0% | Validation Loss 0.7465 Acc  65.6%
+Epoch 69 | Train Loss 0.1086 Acc 100.0% | Validation Loss 0.7495 Acc  66.2%
+Epoch 70 | Train Loss 0.1057 Acc 100.0% | Validation Loss 0.7489 Acc  67.5%
+Epoch 71 | Train Loss 0.1027 Acc 100.0% | Validation Loss 0.7469 Acc  66.9%
+Epoch 72 | Train Loss 0.1000 Acc 100.0% | Validation Loss 0.7427 Acc  66.9%
+Epoch 73 | Train Loss 0.0982 Acc 100.0% | Validation Loss 0.7384 Acc  66.9%
+Epoch 74 | Train Loss 0.0970 Acc 100.0% | Validation Loss 0.7372 Acc  68.8%
+Epoch 75 | Train Loss 0.0959 Acc 100.0% | Validation Loss 0.7380 Acc  70.6%
+Early Stopping: 75 Epoch (최적 Epoch 65)
+train      Loss 0.1178 | 정확도 100.00%
+validation Loss 0.7354 | 정확도 68.12%
+test       Loss 0.7721 | 정확도 68.35%
+Train-Validation 정확도 격차: 31.88%p | 소요 시간 49초
+저장: figures/tl_curves_freeze_linear_probe_n10_s1.png, reports/results/tl_freeze_linear_probe_n10_s1.json

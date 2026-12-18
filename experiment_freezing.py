@@ -8,7 +8,7 @@ experiment_freezing.py
 시드마다 Train 이미지 추출도 달라지므로, 결과의 편차는 "어떤 이미지 40장을 뽑았는가"의 영향까지 포함합니다.
 
 사용법:
-    python experiment_freezing.py            # 약 10~15분 (Apple M 시리즈 GPU 기준)
+    python experiment_freezing.py            # 약 20분 (Apple M5 GPU 기준)
     python experiment_freezing.py --plot-only
 """
 
@@ -68,7 +68,7 @@ def main():
         axes[1].plot(SIZES, g, marker="o", label=label)
     axes[0].set_title("Test 정확도 (시드 3개 평균 ± 표준편차)")
     axes[0].set_ylabel("Test 정확도 (%)")
-    axes[1].set_title("Train − Validation 정확도 격차 (클수록 High Variance)")
+    axes[1].set_title("Train - Validation 정확도 격차 (클수록 High Variance)")
     axes[1].set_ylabel("격차 (%p)")
     for ax in axes:
         ax.set_xlabel("클래스당 Train 이미지 수")

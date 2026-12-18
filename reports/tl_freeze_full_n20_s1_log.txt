@@ -1,0 +1,28 @@
+# 실행 시각: 2026-12-18 17:12:35
+설정: {'name': 'freeze_full_n20_s1', 'strategy': 'full', 'aug': 'basic', 'n_train': 20, 'n_validation': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 1} | 장치: mps
+이미지 수: Train 80 | Validation 160 | Test 4000
+학습 파라미터 수: 11,178,564
+Epoch  1 | Train Loss 1.0851 Acc  55.0% | Validation Loss 1.2878 Acc  41.2%
+Epoch  2 | Train Loss 0.6920 Acc  71.2% | Validation Loss 1.0569 Acc  48.8%
+Epoch  3 | Train Loss 0.4997 Acc  80.0% | Validation Loss 0.9619 Acc  51.9%
+Epoch  4 | Train Loss 0.3485 Acc  88.8% | Validation Loss 0.8984 Acc  56.9%
+Epoch  5 | Train Loss 0.2225 Acc  95.0% | Validation Loss 0.8599 Acc  61.3%
+Epoch  6 | Train Loss 0.1124 Acc  97.5% | Validation Loss 0.8031 Acc  66.2%
+Epoch  7 | Train Loss 0.0533 Acc 100.0% | Validation Loss 0.7692 Acc  68.1%
+Epoch  8 | Train Loss 0.0251 Acc 100.0% | Validation Loss 0.7625 Acc  70.0%
+Epoch  9 | Train Loss 0.0128 Acc 100.0% | Validation Loss 0.7699 Acc  69.4%
+Epoch 10 | Train Loss 0.0072 Acc 100.0% | Validation Loss 0.7759 Acc  67.5%
+Epoch 11 | Train Loss 0.0045 Acc 100.0% | Validation Loss 0.7922 Acc  68.8%
+Epoch 12 | Train Loss 0.0029 Acc 100.0% | Validation Loss 0.7878 Acc  68.1%
+Epoch 13 | Train Loss 0.0021 Acc 100.0% | Validation Loss 0.7832 Acc  66.9%
+Epoch 14 | Train Loss 0.0016 Acc 100.0% | Validation Loss 0.7831 Acc  67.5%
+Epoch 15 | Train Loss 0.0013 Acc 100.0% | Validation Loss 0.7904 Acc  68.1%
+Epoch 16 | Train Loss 0.0011 Acc 100.0% | Validation Loss 0.7844 Acc  70.0%
+Epoch 17 | Train Loss 0.0009 Acc 100.0% | Validation Loss 0.7902 Acc  66.9%
+Epoch 18 | Train Loss 0.0008 Acc 100.0% | Validation Loss 0.7973 Acc  66.2%
+Early Stopping: 18 Epoch (최적 Epoch 8)
+train      Loss 0.0251 | 정확도 100.00%
+validation Loss 0.7625 | 정확도 70.00%
+test       Loss 0.8033 | 정확도 68.77%
+Train-Validation 정확도 격차: 30.00%p | 소요 시간 21초
+저장: figures/tl_curves_freeze_full_n20_s1.png, reports/results/tl_freeze_full_n20_s1.json

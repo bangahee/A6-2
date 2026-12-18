@@ -1,0 +1,29 @@
+# 실행 시각: 2026-12-18 17:17:03
+설정: {'name': 'freeze_partial_n40_s2', 'strategy': 'partial', 'aug': 'basic', 'n_train': 40, 'n_validation': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 2} | 장치: mps
+이미지 수: Train 160 | Validation 160 | Test 4000
+학습 파라미터 수: 8,395,780
+Epoch  1 | Train Loss 0.6552 Acc  80.6% | Validation Loss 0.9083 Acc  64.4%
+Epoch  2 | Train Loss 0.2876 Acc  94.4% | Validation Loss 0.6680 Acc  73.1%
+Epoch  3 | Train Loss 0.1424 Acc  96.9% | Validation Loss 0.6091 Acc  73.8%
+Epoch  4 | Train Loss 0.0568 Acc  99.4% | Validation Loss 0.5636 Acc  78.1%
+Epoch  5 | Train Loss 0.0259 Acc 100.0% | Validation Loss 0.5716 Acc  75.6%
+Epoch  6 | Train Loss 0.0148 Acc 100.0% | Validation Loss 0.5791 Acc  76.2%
+Epoch  7 | Train Loss 0.0085 Acc 100.0% | Validation Loss 0.5692 Acc  76.2%
+Epoch  8 | Train Loss 0.0056 Acc 100.0% | Validation Loss 0.5630 Acc  78.1%
+Epoch  9 | Train Loss 0.0041 Acc 100.0% | Validation Loss 0.5616 Acc  77.5%
+Epoch 10 | Train Loss 0.0031 Acc 100.0% | Validation Loss 0.5629 Acc  77.5%
+Epoch 11 | Train Loss 0.0025 Acc 100.0% | Validation Loss 0.5666 Acc  76.9%
+Epoch 12 | Train Loss 0.0020 Acc 100.0% | Validation Loss 0.5700 Acc  76.9%
+Epoch 13 | Train Loss 0.0017 Acc 100.0% | Validation Loss 0.5708 Acc  76.9%
+Epoch 14 | Train Loss 0.0015 Acc 100.0% | Validation Loss 0.5727 Acc  76.9%
+Epoch 15 | Train Loss 0.0014 Acc 100.0% | Validation Loss 0.5775 Acc  76.9%
+Epoch 16 | Train Loss 0.0013 Acc 100.0% | Validation Loss 0.5796 Acc  76.9%
+Epoch 17 | Train Loss 0.0012 Acc 100.0% | Validation Loss 0.5818 Acc  76.9%
+Epoch 18 | Train Loss 0.0011 Acc 100.0% | Validation Loss 0.5820 Acc  77.5%
+Epoch 19 | Train Loss 0.0010 Acc 100.0% | Validation Loss 0.5825 Acc  77.5%
+Early Stopping: 19 Epoch (최적 Epoch 9)
+train      Loss 0.0041 | 정확도 100.00%
+validation Loss 0.5616 | 정확도 77.50%
+test       Loss 0.6549 | 정확도 76.25%
+Train-Validation 정확도 격차: 22.50%p | 소요 시간 25초
+저장: figures/tl_curves_freeze_partial_n40_s2.png, reports/results/tl_freeze_partial_n40_s2.json
