@@ -32,17 +32,23 @@ Train Loss는 Validation과 **같은 조건**(Dropout·증강 끔)으로 측정�
 
 ### High Variance에 대한 해결 전략과 결과 (`partial` 기준)
 
-| 실험 | 처방 | Validation Loss | Validation 정확도 | Test 정확도 | Test 변화 |
-|---|---|---|---|---|---|
-| `partial` | — (기준) | 0.576 | 76.3% | 78.50% | — |
-| `partial_color` | 밝기·대비·채도 증강 | **0.545** | **78.1%** | **78.85%** | **+0.35%p** |
-| `partial_crop` | 무작위 확대 자르기 | 0.546 | 77.5% | 78.10% | −0.40%p |
-| `partial_strong` | color + crop + 회전 | 0.597 | 77.5% | 76.75% | −1.75%p |
-| `partial_reg` | Dropout 0.5 + L2(weight decay 1e-2) | 0.587 | 75.6% | 78.10% | −0.40%p |
-| `linear_probe` | 학습 파라미터 줄이기 (fc만) | 0.605 | 77.5% | 77.30% | −1.20%p |
+**평가 원칙:** 처방을 비교하고 고르는 데는 **Validation만** 사용하고, Test는 최종 모델을 정한 뒤 성과를 측정하는 데 **한 번만** 사용합니다. Test 점수를 보고 처방을 고르면 Test가 사실상 학습 과정에 들어가 최종 성능이 부풀려지기 때문입니다.
 
-* Validation Loss가 가장 낮은 `partial_color`가 최종 모델입니다. 밝기 증강이 효과가 있었던 이유는 오차 분석(`ERROR_ANALYSIS.md`)의 데이터 품질 태그와 연결해 해석합니다.
-* 정규화 효과가 ±1%p 안팎으로 작습니다. Validation이 160장뿐이라 1장 = 0.6%p이고, 시드에 따른 편차(`experiment_freezing.py`의 표준편차)도 비슷한 크기입니다. **정규화로는 격차 22%p를 거의 줄이지 못했습니다.**
+| 실험 | 처방 | Validation Loss | Validation 정확도 | Train−Validation 격차 |
+|---|---|---|---|---|
+| `partial` | — (기준) | 0.576 | 76.3% | 23.8%p |
+| `partial_color` | 밝기·대비·채도 증강 | **0.545** | **78.1%** | 21.9%p |
+| `partial_crop` | 무작위 확대 자르기 | 0.546 | 77.5% | 22.5%p |
+| `partial_strong` | color + crop + 회전 | 0.597 | 77.5% | 22.5%p |
+| `partial_reg` | Dropout 0.5 + L2(weight decay 1e-2) | 0.587 | 75.6% | 24.4%p |
+| `linear_probe` | 학습 파라미터 줄이기 (fc만) | 0.605 | 77.5% | 21.9%p |
+
+**선택:** Validation Loss가 가장 낮은 `partial_color`를 최종 모델로 정했습니다.
+
+**최종 Test 측정 (1회):** 기준 `partial` 78.50% → 최종 `partial_color` **78.85%** (+0.35%p).
+
+* 이 개선 폭은 시드에 따른 Test 정확도 편차(아래 실험의 표준편차 1~3.5%p)보다 작으므로, 단일 시드 결과만으로 밝기 증강이 효과가 있다고 단정할 수 없습니다. 밝기 증강을 택한 근거가 오차 분석의 태그 분포와도 맞는지는 `ERROR_ANALYSIS.md`에서 확인합니다.
+* 정규화 처방 모두 Validation 기준 변화가 ±2%p 안팎이고, 격차는 21~24%p에 머뭅니다. Validation이 160장뿐이라 1장 = 0.6%p입니다. **정규화로는 격차 22%p를 거의 줄이지 못했습니다.**
 * 남은 가장 강력한 처방은 **데이터를 늘리는 것**입니다. 아래 데이터 크기 실험이 이를 보여 줍니다.
 
 ### 데이터 크기에 따른 최적 Fine-tuning 범위 (Layer Freezing Strategy)
@@ -124,6 +130,6 @@ Train Loss ≈ 0.98, Validation Loss ≈ 0.90으로 **둘 다 높고 비슷**합
 | 트랙 | 모델 | 진단 | 처방 | 결과 |
 |---|---|---|---|---|
 | A | scratch | High Bias | 사전학습 모델 사용 | Test 43.6% → 78.5% (+34.9%p) |
-| A | partial / full | High Variance (격차 22~27%p) | 증강, Dropout+L2, 학습 층 줄이기, 데이터↑ | 밝기 증강 +0.35%p (최종 78.85%). 정규화 효과는 작고, 데이터 수가 가장 큰 변수 |
+| A | partial / full | High Variance (격차 22~27%p) | 증강, Dropout+L2, 학습 층 줄이기, 데이터↑ (Validation으로 선택) | 최종 `partial_color` Test 78.85% (+0.35%p, 시드 편차 이내). 데이터 수가 가장 큰 변수 (10→40장: +10~14%p) |
 | B | lstm_price | 분포 이동 (Test Loss가 Validation의 18배) | 타깃을 수익률로 변경 | Test MAE 11.61 → 2.39 (−79%) |
 | B | lstm/gru_return | Bayes 오차에 도달 (Train≈Validation, 복잡도↑ 시 분산만 증가) | 새로운 정보 필요 | Naive와 같은 수준 (±0.5%) |

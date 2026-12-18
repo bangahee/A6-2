@@ -23,6 +23,7 @@
 | 시계열 개선 | 진단 → 개선 → 정량화 | ✅ 가격 직접 예측 → 수익률 예측: Test MAE 11.61 → 2.39 (**−79.4%**) |
 | 누수 방지 (`reports/LEAKAGE_PREVENTION.md`) | 체크포인트 4개 근거 | ✅ 4개 모두 구현 + 단위 테스트 6개 통과 |
 | 필수 시각화 4종 | Loss 곡선, 예측 vs 실제, 베이스라인 막대, 오분류 갤러리 | ✅ 3종 생성 / ⏳ 갤러리는 태깅 후 `make_error_gallery.py`로 생성 |
+| LSTM 구조 설명 (`reports/LSTM_ARCHITECTURE.md`) | 셀 상태, 게이트, 기울기 소실 완화, CNN vs RNN | ✅ 수식 + 직접 측정: 30일 전 기울기가 일반 RNN 3.5e-8 vs LSTM(Forget 편향 1) 4.8e-3 |
 | 보너스 1: 하이퍼파라미터 탐색 | Random Search + 시각화 | ✅ 24회 Random Search, 영향도 1위 `layers` (\|ρ\|=0.65) |
 | 보너스 2: Attention | LSTM + Attention | ✅ Test MAE 2.375 (Naive 2.383과 동급) |
 
@@ -63,6 +64,9 @@ python compare_timeseries.py
 # 4. 보너스 1: Random Search
 python bonus_hparam_search.py
 
+# 4-1. LSTM vs 일반 RNN 기울기 흐름 측정
+python analyze_gradient_flow.py
+
 # ── 트랙 A: 전이 학습 ─────────────────────────────────────────
 # 5. 전략별 학습 (첫 실행 시 CIFAR-10 약 170 MB, ResNet18 가중치 약 45 MB 다운로드)
 python train_transfer.py --strategy scratch
@@ -95,6 +99,7 @@ python experiment_freezing.py
 | `train_timeseries.py` | `figures/ts_loss_<name>.png`, `reports/ts_<name>_log.txt`, `reports/results/ts_<name>.json` |
 | `compare_timeseries.py` | `figures/ts_baseline_bar.png`, `figures/ts_pred_vs_actual.png`, `reports/comparison_log.txt` |
 | `bonus_hparam_search.py` | `figures/bonus_hparam_search.png`, `reports/bonus_hparam_search_log.txt` |
+| `analyze_gradient_flow.py` | `figures/gradient_flow_rnn_lstm.png`, `reports/gradient_flow_log.txt` |
 | `train_transfer.py` | `figures/tl_curves_<name>.png`, `reports/tl_<name>_log.txt`, `reports/results/tl_<name>.json` |
 | `extract_errors.py` | `errors/<name>/*.png` (오분류 원본), `reports/error_analysis_table.csv`, `figures/error_contact_sheet.png`, `figures/tl_confusion_<name>.png` |
 | `make_error_gallery.py` | `figures/error_gallery.png`, `figures/error_tag_stats.png`, `reports/error_analysis_stats.md` |
@@ -131,6 +136,7 @@ A6-2/
 ├── train_timeseries.py        # 트랙 B 2단계: LSTM/GRU
 ├── compare_timeseries.py      # 트랙 B 3단계: 비교표·그래프
 ├── bonus_hparam_search.py     # 보너스: Random Search
+├── analyze_gradient_flow.py   # 일반 RNN vs LSTM/GRU 기울기 소실 측정
 ├── train_transfer.py          # 트랙 A: 전이 학습
 ├── extract_errors.py          # 트랙 A: 오분류 추출 + 태깅표
 ├── make_error_gallery.py      # 트랙 A: 태그 통계 + 갤러리
@@ -189,6 +195,7 @@ A6-2/
 | [`reports/error_analysis_table.csv`](reports/error_analysis_table.csv) | 오차 분석표 (60건) |
 | [`reports/BASELINE_COMPARISON.md`](reports/BASELINE_COMPARISON.md) | 딥러닝 vs 베이스라인 비교표와 개선율 |
 | [`reports/LEAKAGE_PREVENTION.md`](reports/LEAKAGE_PREVENTION.md) | 시계열 데이터 누수 방지 근거 |
+| [`reports/LSTM_ARCHITECTURE.md`](reports/LSTM_ARCHITECTURE.md) | LSTM 셀 상태·게이트·기울기 소실 완화 (측정 포함), CNN vs RNN 구조 비교 |
 
 ## 준수한 제약 사항
 
@@ -196,5 +203,6 @@ A6-2/
 * 베이스라인(`run_baselines.py`)을 딥러닝 모델보다 **먼저** 구현하고 측정했습니다 (커밋 순서로도 확인 가능).
 * 시계열은 시간순 분할, Train 전용 scaler, Look-ahead 없는 윈도우를 사용하며 시계열 증강은 적용하지 않았습니다.
 * 오차 분석의 실패 원인은 사람이 이미지를 직접 보고 태깅합니다. 코드는 원인을 자동으로 판단하지 않습니다.
+* **모델·하이퍼파라미터·처방은 모두 Validation 성능으로 선택하고, Test는 최종 성능 측정에만 사용했습니다.** (SMA 창·EMA α·최종 RNN·Random Search 설정·증강 처방 모두 해당) 베이스라인 비교표와 Freezing 전략 비교표에 여러 모델의 Test 점수가 나오는 것은 미션이 요구한 "같은 Test 구간에서의 성능 비교"를 위한 것이며, 그 점수로 모델을 고르지는 않았습니다.
 * 문서와 그래프의 용어는 Train / Validation / Test로 통일했습니다.
 * 그래프의 한글은 `plot_style.py`가 운영체제에 맞는 한글 폰트를 자동으로 선택하여 표시합니다.
