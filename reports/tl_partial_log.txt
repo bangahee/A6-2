@@ -1,5 +1,5 @@
-# 실행 시각: 2026-12-18 17:00:46
-설정: {'name': None, 'strategy': 'partial', 'aug': 'basic', 'n_train': 40, 'n_valid': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 0} | 장치: mps
+# 실행 시각: 2026-12-18 18:12:09
+설정: {'name': None, 'strategy': 'partial', 'aug': 'basic', 'n_train': 40, 'n_validation': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 0} | 장치: mps
 이미지 수: Train 160 | Validation 160 | Test 4000
 학습 파라미터 수: 8,395,780
 Epoch  1 | Train Loss 0.6782 Acc  85.0% | Validation Loss 0.9533 Acc  61.3%
@@ -23,5 +23,5 @@ Early Stopping: 17 Epoch (최적 Epoch 7)
 train      Loss 0.0100 | 정확도 100.00%
 validation Loss 0.5757 | 정확도 76.25%
 test       Loss 0.5604 | 정확도 78.50%
-Train-Validation 정확도 격차: 23.75%p | 소요 시간 20초
+Train-Validation 정확도 격차: 23.75%p | 소요 시간 23초
 저장: figures/tl_curves_partial.png, reports/results/tl_partial.json

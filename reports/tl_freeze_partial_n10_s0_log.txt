@@ -1,5 +1,5 @@
-# 실행 시각: 2026-12-18 17:05:33
-설정: {'name': 'freeze_partial_n10_s0', 'strategy': 'partial', 'aug': 'basic', 'n_train': 10, 'n_valid': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 0} | 장치: mps
+# 실행 시각: 2026-12-18 18:23:47
+설정: {'name': 'freeze_partial_n10_s0', 'strategy': 'partial', 'aug': 'basic', 'n_train': 10, 'n_validation': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 0} | 장치: mps
 이미지 수: Train 40 | Validation 160 | Test 4000
 학습 파라미터 수: 8,395,780
 Epoch  1 | Train Loss 0.9091 Acc  77.5% | Validation Loss 1.2264 Acc  46.2%
@@ -55,5 +55,5 @@ Early Stopping: 49 Epoch (최적 Epoch 39)
 train      Loss 0.0011 | 정확도 100.00%
 validation Loss 0.7249 | 정확도 71.88%
 test       Loss 0.7964 | 정확도 68.30%
-Train-Validation 정확도 격차: 28.12%p | 소요 시간 27초
+Train-Validation 정확도 격차: 28.12%p | 소요 시간 28초
 저장: figures/tl_curves_freeze_partial_n10_s0.png, reports/results/tl_freeze_partial_n10_s0.json

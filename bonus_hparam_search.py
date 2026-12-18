@@ -8,7 +8,7 @@ bonus_hparam_search.py
     hidden        : {16, 32, 64, 128}
     layers        : {1, 2, 3}
     dropout       : 균등 [0.0, 0.5]
-    window        : {10, 20, 30, 60}
+    window        : {10, 20, 30, 60}   ※ 기본 시드(0)의 24회 시행에서는 60이 한 번도 뽑히지 않았음 (10·20·30만 탐색됨)
     weight_decay  : 로그 균등 [1e-6, 1e-3]
     cell          : {lstm, gru}
 목표   : Validation MAE (달러) 최소화. Test는 최종 1회만 평가합니다.

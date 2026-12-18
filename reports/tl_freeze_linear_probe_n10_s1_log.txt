@@ -1,5 +1,5 @@
-# 실행 시각: 2026-12-18 17:04:04
-설정: {'name': 'freeze_linear_probe_n10_s1', 'strategy': 'linear_probe', 'aug': 'basic', 'n_train': 10, 'n_valid': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 1} | 장치: mps
+# 실행 시각: 2026-12-18 18:22:20
+설정: {'name': 'freeze_linear_probe_n10_s1', 'strategy': 'linear_probe', 'aug': 'basic', 'n_train': 10, 'n_validation': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 1} | 장치: mps
 이미지 수: Train 40 | Validation 160 | Test 4000
 학습 파라미터 수: 2,052
 Epoch  1 | Train Loss 1.4965 Acc   7.5% | Validation Loss 1.4556 Acc  23.8%
@@ -81,5 +81,5 @@ Early Stopping: 75 Epoch (최적 Epoch 65)
 train      Loss 0.1178 | 정확도 100.00%
 validation Loss 0.7354 | 정확도 68.12%
 test       Loss 0.7721 | 정확도 68.35%
-Train-Validation 정확도 격차: 31.88%p | 소요 시간 49초
+Train-Validation 정확도 격차: 31.88%p | 소요 시간 39초
 저장: figures/tl_curves_freeze_linear_probe_n10_s1.png, reports/results/tl_freeze_linear_probe_n10_s1.json

@@ -78,7 +78,11 @@ def main():
     plt.close(fig)
 
     if TABLE.exists() and not args.force:
-        log(f"\n{TABLE.name}이(가) 이미 있어 덮어쓰지 않습니다. (새로 만들려면 --force)")
+        with open(TABLE, encoding="utf-8-sig") as f:
+            existing = list(csv.DictReader(f))
+        n_tagged = sum(1 for row in existing if row["태그 카테고리"].strip())
+        log(f"\n기존 태깅표 유지: reports/{TABLE.name} ({len(existing)}행, 태깅 완료 {n_tagged}행). "
+            f"같은 시드({args.seed})로 처음 만들 때 무작위 추출한 표이며, 덮어쓰지 않습니다. (새로 만들려면 --force)")
         log.close()
         return
 
