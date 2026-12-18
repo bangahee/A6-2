@@ -1,0 +1,13 @@
+# 실행 시각: 2026-12-18 16:52:09
+설정: {'name': 'lstm_attn_return', 'target': 'return', 'cell': 'lstm', 'attention': True, 'window': 30, 'hidden': 64, 'layers': 2, 'dropout': 0.2, 'lr': 0.001, 'weight_decay': 0.0, 'batch_size': 64, 'epochs': 200, 'patience': 20, 'seed': 0}
+윈도우 수: Train 1905 | Validation 277 | Test 553
+Epoch   1 | Train Loss 0.99801 | Validation Loss 0.90713
+Epoch  10 | Train Loss 0.99741 | Validation Loss 0.90595
+Epoch  20 | Train Loss 0.99693 | Validation Loss 0.90513
+Early Stopping: 22 Epoch (최적 Epoch 2)
+
+최적 Epoch 2
+train      Loss 0.99777 | MAE 0.9433 | RMSE 1.6167 | MAPE 1.2850%
+validation Loss 0.90477 | MAE 1.9822 | RMSE 2.6707 | MAPE 1.2835%
+test       Loss 0.83336 | MAE 2.3749 | RMSE 3.5226 | MAPE 1.1225%
+저장: figures/ts_loss_lstm_attn_return.png, reports/results/ts_lstm_attn_return.json

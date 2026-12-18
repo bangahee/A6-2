@@ -1,0 +1,14 @@
+# 실행 시각: 2026-12-18 16:52:16
+설정: {'name': 'lstm_return_reg', 'target': 'return', 'cell': 'lstm', 'attention': False, 'window': 30, 'hidden': 32, 'layers': 2, 'dropout': 0.3, 'lr': 0.001, 'weight_decay': 0.0001, 'batch_size': 64, 'epochs': 200, 'patience': 20, 'seed': 0}
+윈도우 수: Train 1905 | Validation 277 | Test 553
+Epoch   1 | Train Loss 0.99775 | Validation Loss 0.90686
+Epoch  10 | Train Loss 0.99120 | Validation Loss 0.90198
+Epoch  20 | Train Loss 0.94919 | Validation Loss 0.89981
+Epoch  30 | Train Loss 0.88492 | Validation Loss 0.95908
+Early Stopping: 38 Epoch (최적 Epoch 18)
+
+최적 Epoch 18
+train      Loss 0.95619 | MAE 0.9332 | RMSE 1.5959 | MAPE 1.2700%
+validation Loss 0.89934 | MAE 1.9950 | RMSE 2.6671 | MAPE 1.2943%
+test       Loss 0.82929 | MAE 2.4032 | RMSE 3.5277 | MAPE 1.1378%
+저장: figures/ts_loss_lstm_return_reg.png, reports/results/ts_lstm_return_reg.json

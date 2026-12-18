@@ -1,0 +1,18 @@
+# 실행 시각: 2026-12-18 16:51:18
+설정: {'name': 'lstm_price', 'target': 'price', 'cell': 'lstm', 'attention': False, 'window': 30, 'hidden': 64, 'layers': 2, 'dropout': 0.2, 'lr': 0.001, 'weight_decay': 0.0, 'batch_size': 64, 'epochs': 200, 'patience': 20, 'seed': 0}
+윈도우 수: Train 1905 | Validation 277 | Test 553
+Epoch   1 | Train Loss 0.06479 | Validation Loss 0.16016
+Epoch  10 | Train Loss 0.00508 | Validation Loss 0.01397
+Epoch  20 | Train Loss 0.00368 | Validation Loss 0.01136
+Epoch  30 | Train Loss 0.00376 | Validation Loss 0.00952
+Epoch  40 | Train Loss 0.00280 | Validation Loss 0.00744
+Epoch  50 | Train Loss 0.00276 | Validation Loss 0.00715
+Epoch  60 | Train Loss 0.00213 | Validation Loss 0.00768
+Epoch  70 | Train Loss 0.00208 | Validation Loss 0.00615
+Early Stopping: 78 Epoch (최적 Epoch 58)
+
+최적 Epoch 58
+train      Loss 0.00223 | MAE 1.4929 | RMSE 2.2351 | MAPE 2.3181%
+validation Loss 0.00558 | MAE 2.7986 | RMSE 3.5325 | MAPE 1.8034%
+test       Loss 0.10313 | MAE 11.6109 | RMSE 15.1928 | MAPE 4.9628%
+저장: figures/ts_loss_lstm_price.png, reports/results/ts_lstm_price.json

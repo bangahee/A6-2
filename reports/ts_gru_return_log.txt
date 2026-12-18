@@ -1,0 +1,13 @@
+# 실행 시각: 2026-12-18 16:52:03
+설정: {'name': 'gru_return', 'target': 'return', 'cell': 'gru', 'attention': False, 'window': 30, 'hidden': 64, 'layers': 2, 'dropout': 0.2, 'lr': 0.001, 'weight_decay': 0.0, 'batch_size': 64, 'epochs': 200, 'patience': 20, 'seed': 0}
+윈도우 수: Train 1905 | Validation 277 | Test 553
+Epoch   1 | Train Loss 1.00130 | Validation Loss 0.91369
+Epoch  10 | Train Loss 0.96083 | Validation Loss 0.91262
+Epoch  20 | Train Loss 0.90046 | Validation Loss 0.94262
+Early Stopping: 23 Epoch (최적 Epoch 3)
+
+최적 Epoch 3
+train      Loss 0.99215 | MAE 0.9408 | RMSE 1.6141 | MAPE 1.2821%
+validation Loss 0.90105 | MAE 1.9766 | RMSE 2.6669 | MAPE 1.2803%
+test       Loss 0.83827 | MAE 2.3862 | RMSE 3.5351 | MAPE 1.1285%
+저장: figures/ts_loss_gru_return.png, reports/results/ts_gru_return.json
