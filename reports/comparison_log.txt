@@ -1,4 +1,4 @@
-# 실행 시각: 2026-12-18 16:52:55
+# 실행 시각: 2026-12-18 17:08:22
 Validation MAE 기준 최종 딥러닝 모델: GRU(수익률)
 
 | 구분 | 모델 | Validation MAE | Test MAE | Test RMSE | Test MAPE(%) |

@@ -27,6 +27,8 @@ def use_korean_font():
             matplotlib.rcParams["font.family"] = name
             # 한글 폰트는 유니코드 마이너스(−) 기호가 없는 경우가 많아 ASCII '-'를 사용
             matplotlib.rcParams["axes.unicode_minus"] = False
+            # 로그 축 눈금(10⁻⁴ 등)의 수식 글꼴은 기호가 모두 있는 DejaVu Sans로 표시
+            matplotlib.rcParams["mathtext.fontset"] = "dejavusans"
             return name
     warnings.warn("한글 폰트를 찾지 못했습니다. 그래프의 한글이 깨질 수 있습니다. "
                   "NanumGothic 등 한글 폰트를 설치해 주세요.")

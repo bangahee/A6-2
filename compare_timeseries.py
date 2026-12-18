@@ -80,8 +80,8 @@ def main():
         colors = ["#d62728" if k == best_dl else ("#ff9896" if rows[k][3] == "딥러닝" else "#1f77b4") for k in order]
         bars = ax.barh(order, vals, color=colors)
         ax.bar_label(bars, fmt="%.2f", padding=3, fontsize=8)
-        ax.set_xscale("log")
-        ax.set_xlabel(f"Test {metric} (달러, 로그 축)")
+        ax.set_xlim(0, max(vals) * 1.15)
+        ax.set_xlabel(f"Test {metric} (달러)")
         ax.set_title(f"Test {metric} — 낮을수록 좋음")
         ax.grid(axis="x", alpha=0.3)
     axes[0].invert_yaxis()

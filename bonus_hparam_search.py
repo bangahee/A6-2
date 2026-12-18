@@ -108,7 +108,7 @@ def main():
             ax.set_xscale("log")
         ax.set_xlabel(p)
         ax.set_ylabel("Validation MAE")
-        ax.set_title(f"{p}  (|ρ|={imp[p]:.2f})")
+        ax.set_title(f"{p}  (순위상관 {imp[p]:.2f})")
         ax.grid(alpha=0.3)
     ax = axes.flat[6]
     ax.plot(np.arange(1, len(y) + 1), np.minimum.accumulate(y), "o-")
@@ -119,7 +119,7 @@ def main():
     ax = axes.flat[7]
     order = sorted(imp, key=lambda k: imp[k])
     ax.barh(order, [imp[k] for k in order])
-    ax.set_title("파라미터 영향도 |ρ|")
+    ax.set_title("파라미터 영향도 (|Spearman 순위상관|)")
     fig.suptitle("Random Search 결과 (빨간 점 = 최적 시행)")
     fig.tight_layout()
     fig.savefig(FIGURES / "bonus_hparam_search.png", dpi=150)

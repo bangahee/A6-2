@@ -1,4 +1,4 @@
-# 실행 시각: 2026-12-18 16:56:01
+# 실행 시각: 2026-12-18 17:08:08
 [ 1/24] Validation MAE 1.9908 | lr=0.00087, hidden=64, layers=1, dropout=0.02, window=10, weight_decay=0.00028, cell=lstm
 [ 2/24] Validation MAE 1.9767 | lr=0.0022, hidden=64, layers=2, dropout=0.36, window=30, weight_decay=0.00064, cell=gru
 [ 3/24] Validation MAE 1.9806 | lr=0.0016, hidden=64, layers=1, dropout=0.43, window=30, weight_decay=0.00015, cell=lstm
