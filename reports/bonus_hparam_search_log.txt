@@ -1,0 +1,38 @@
+# 실행 시각: 2026-12-18 16:56:01
+[ 1/24] Validation MAE 1.9908 | lr=0.00087, hidden=64, layers=1, dropout=0.02, window=10, weight_decay=0.00028, cell=lstm
+[ 2/24] Validation MAE 1.9767 | lr=0.0022, hidden=64, layers=2, dropout=0.36, window=30, weight_decay=0.00064, cell=gru
+[ 3/24] Validation MAE 1.9806 | lr=0.0016, hidden=64, layers=1, dropout=0.43, window=30, weight_decay=0.00015, cell=lstm
+[ 4/24] Validation MAE 1.9821 | lr=0.00018, hidden=16, layers=3, dropout=0.27, window=10, weight_decay=1.9e-05, cell=lstm
+[ 5/24] Validation MAE 1.9834 | lr=0.00011, hidden=16, layers=1, dropout=0.34, window=30, weight_decay=7e-05, cell=gru
+[ 6/24] Validation MAE 1.9736 | lr=0.00037, hidden=32, layers=3, dropout=0.49, window=20, weight_decay=8.9e-05, cell=gru
+[ 7/24] Validation MAE 1.9770 | lr=0.001, hidden=64, layers=2, dropout=0.068, window=30, weight_decay=3.8e-05, cell=gru
+[ 8/24] Validation MAE 1.9753 | lr=0.00029, hidden=32, layers=2, dropout=0.44, window=10, weight_decay=1.2e-05, cell=gru
+[ 9/24] Validation MAE 2.0053 | lr=0.0007, hidden=32, layers=1, dropout=0.3, window=30, weight_decay=1.5e-05, cell=lstm
+[10/24] Validation MAE 1.9922 | lr=0.0021, hidden=32, layers=1, dropout=0.31, window=10, weight_decay=0.00031, cell=lstm
+[11/24] Validation MAE 1.9940 | lr=0.0015, hidden=32, layers=1, dropout=0.44, window=10, weight_decay=1e-05, cell=lstm
+[12/24] Validation MAE 1.9776 | lr=0.00017, hidden=128, layers=2, dropout=0.4, window=30, weight_decay=1.4e-06, cell=lstm
+[13/24] Validation MAE 1.9827 | lr=0.0004, hidden=128, layers=1, dropout=0.045, window=30, weight_decay=7.9e-06, cell=gru
+[14/24] Validation MAE 1.9886 | lr=0.00098, hidden=128, layers=1, dropout=0.47, window=10, weight_decay=2.1e-06, cell=lstm
+[15/24] Validation MAE 1.9765 | lr=0.00085, hidden=128, layers=3, dropout=0.22, window=20, weight_decay=3.2e-05, cell=gru
+[16/24] Validation MAE 1.9780 | lr=0.00042, hidden=128, layers=2, dropout=0.5, window=30, weight_decay=2.4e-05, cell=gru
+[17/24] Validation MAE 1.9779 | lr=0.0013, hidden=32, layers=2, dropout=0.26, window=10, weight_decay=1.8e-05, cell=gru
+[18/24] Validation MAE 1.9850 | lr=0.0012, hidden=64, layers=3, dropout=0.47, window=10, weight_decay=0.00015, cell=lstm
+[19/24] Validation MAE 1.9749 | lr=0.0023, hidden=64, layers=3, dropout=0.0074, window=10, weight_decay=0.00088, cell=gru
+[20/24] Validation MAE 1.9778 | lr=0.0026, hidden=32, layers=1, dropout=0.49, window=20, weight_decay=0.00029, cell=gru
+[21/24] Validation MAE 1.9815 | lr=0.00051, hidden=32, layers=1, dropout=0.4, window=10, weight_decay=6.3e-06, cell=gru
+[22/24] Validation MAE 1.9909 | lr=0.00063, hidden=64, layers=2, dropout=0.47, window=30, weight_decay=0.00016, cell=lstm
+[23/24] Validation MAE 1.9902 | lr=0.00081, hidden=64, layers=1, dropout=0.36, window=20, weight_decay=0.00019, cell=lstm
+[24/24] Validation MAE 1.9750 | lr=0.00057, hidden=128, layers=3, dropout=0.033, window=20, weight_decay=1.6e-06, cell=gru
+
+최적 설정 (Validation MAE 기준): {'lr': 0.00036875529945204906, 'hidden': 32, 'layers': 3, 'dropout': 0.49041766938811504, 'window': 20, 'weight_decay': 8.940829824479019e-05, 'cell': 'gru'}
+Validation MAE 1.9736 | Test MAE 2.3979 | Test RMSE 3.5438 | Test MAPE 1.1343%
+
+파라미터 영향도 (|Spearman ρ|, Validation MAE와의 순위 상관)
+  layers        0.651
+  hidden        0.199
+  dropout       0.078
+  window        0.077
+  lr            0.064
+  weight_decay  0.016
+  cell(LSTM vs GRU) 평균 Validation MAE 차이: 0.0111
+저장: figures/bonus_hparam_search.png, reports/results/bonus_hparam_search.json
