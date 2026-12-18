@@ -39,6 +39,18 @@ TAGS = {
     "모델 한계": "모델 구조 변경",
 }
 MIN_TAGGED = 30
+# 자유 서술한 '세부 원인'을 공통 주제로 묶어 셉니다 (한 행이 여러 주제에 해당할 수 있음).
+THEMES = {
+    "일부만 보임 (얼굴·머리만, 클로즈업)": ["일부", "머리만", "얼굴만", "클로즈업", "얼굴이 안", "뒷모습"],
+    "복잡하거나 화려한 배경": ["배경"],
+    "가림 (철창·울타리·사람 탑승 등)": ["가림", "가려", "탑승", "묻힘"],
+    "흐림·저해상도·작은 객체": ["흐림", "저해상도", "작은", "작지만"],
+    "어두운 조명·어두운 털": ["어두운"],
+    "색 왜곡·흑백·낮은 대비": ["색조", "흑백", "대비", "바램"],
+    "위장 (배경과 비슷한 색)": ["위장"],
+    "귀·체형·자세가 다른 클래스와 비슷": ["귀", "체형", "자세", "몸통", "소형견"],
+    "선명한데 틀림 (사람은 쉽게 구분)": ["선명", "쉽게 구분"],
+}
 
 
 def main():
@@ -67,9 +79,16 @@ def main():
         confs = [float(r["신뢰도"]) for r in tagged if r["태그 카테고리"].strip() == tag]
         lines.append(f"| {tag} | {c} | {c / n * 100:.1f}% | {np.mean(confs):.2f} | {TAGS[tag]} |")
 
-    lines += ["", "## 세부 원인별 건수", "", "| 세부 원인 | 건수 |", "|---|---|"]
-    for d, c in Counter(r["세부 원인"].strip() or "(미기재)" for r in tagged).most_common():
-        lines.append(f"| {d} | {c} |")
+    lines += ["", "## 세부 원인 주제별 건수 (한 이미지가 여러 주제에 해당할 수 있음)", "",
+              "| 세부 원인 주제 | 건수 | 비율 |", "|---|---|---|"]
+    theme_cnt = Counter()
+    for r in tagged:
+        d = r["세부 원인"]
+        for theme, keys in THEMES.items():
+            if any(k in d for k in keys):
+                theme_cnt[theme] += 1
+    for theme, c in theme_cnt.most_common():
+        lines.append(f"| {theme} | {c} | {c / n * 100:.1f}% |")
 
     lines += ["", "## 혼동 방향(실제 → 예측)별 건수", "", "| 실제 → 예측 | 건수 | 가장 많은 태그 |", "|---|---|---|"]
     for pair, c in Counter(r["실제/예측"] for r in tagged).most_common():

@@ -17,12 +17,12 @@
 | 직접 학습 vs 사전학습 | 실험으로 비교 | ✅ 사전학습 없이 43.58% → 사전학습 78.50% (**+34.9%p**) |
 | Layer Freezing 전략 (`experiment_freezing.py`) | 데이터 크기에 따른 최적 Fine-tuning 범위 | ✅ 클래스당 10·20장: Linear Probing 최고 / 40장: 부분 미세 조정 ≈ Linear Probing / 전체 미세 조정은 항상 최저 (시드 3개 평균) |
 | 편향/분산 진단 (`reports/DIAGNOSIS_REPORT.md`) | Train/Validation Loss 곡선 + 진단 + 해결책 | ✅ 트랙 A: High Variance (격차 22~27%p) / 트랙 B: 분포 이동, Bayes 오차 |
-| 오차 분석표 (`reports/error_analysis_table.csv`) | 오분류 30건 이상 태깅 + 통계 | ⏳ 오분류 860장 추출, 무작위 60장 태깅표 준비 완료. **태깅은 사람이 직접 해야 함** |
+| 오차 분석표 (`reports/error_analysis_table.csv`) | 오분류 30건 이상 태깅 + 통계 | ✅ 오분류 860장 중 무작위 60장 태깅. 1위 원인 **배경/잡음 41.7%**, 데이터 품질 23.3%, 모델 한계 20% |
 | 시계열 베이스라인 (`run_baselines.py`) | 최소 2개, 딥러닝보다 먼저 측정 | ✅ 5종 9개 설정 (Naive, SMA×3, EMA×3, 선형 회귀×2) |
 | 베이스라인 비교 (`reports/BASELINE_COMPARISON.md`) | MAE·RMSE·MAPE, 개선율(%) | ✅ GRU가 SMA(5) 대비 MAE **+40.9%**, EMA(0.5) 대비 **+20.1%**, Naive 대비 **−0.15%** (동급) |
 | 시계열 개선 | 진단 → 개선 → 정량화 | ✅ 가격 직접 예측 → 수익률 예측: Test MAE 11.61 → 2.39 (**−79.4%**) |
 | 누수 방지 (`reports/LEAKAGE_PREVENTION.md`) | 체크포인트 4개 근거 | ✅ 4개 모두 구현 + 단위 테스트 6개 통과 |
-| 필수 시각화 4종 | Loss 곡선, 예측 vs 실제, 베이스라인 막대, 오분류 갤러리 | ✅ 3종 생성 / ⏳ 갤러리는 태깅 후 `make_error_gallery.py`로 생성 |
+| 필수 시각화 4종 | Loss 곡선, 예측 vs 실제, 베이스라인 막대, 오분류 갤러리 | ✅ `ts_loss_*.png`·`tl_curves_*.png`, `ts_pred_vs_actual.png`, `ts_baseline_bar.png`, `error_gallery.png` |
 | LSTM 구조 설명 (`reports/LSTM_ARCHITECTURE.md`) | 셀 상태, 게이트, 기울기 소실 완화, CNN vs RNN | ✅ 수식 + 직접 측정: 30일 전 기울기가 일반 RNN 3.5e-8 vs LSTM(Forget 편향 1) 4.8e-3 |
 | 보너스 1: 하이퍼파라미터 탐색 | Random Search + 시각화 | ✅ 24회 Random Search, 영향도 1위 `layers` (\|ρ\|=0.65) |
 | 보너스 2: Attention | LSTM + Attention | ✅ Test MAE 2.375 (Naive 2.383과 동급) |
@@ -184,7 +184,7 @@ A6-2/
 ![데이터 크기별 Freezing 전략](figures/tl_freezing_vs_datasize.png)
 
 * **데이터 크기 실험(시드 3개 평균):** 클래스당 10장 → 40장으로 늘리면 모든 전략이 10~14%p 오릅니다. 증강·정규화 효과(±1%p)보다 10배 이상 큽니다. 데이터가 적을수록 더 많이 동결하는 것이 유리합니다.
-* 가장 큰 혼동은 고양이 ↔ 개(오류의 34%)입니다. 원인 분석은 [`reports/ERROR_ANALYSIS.md`](reports/ERROR_ANALYSIS.md), 진단 전체는 [`reports/DIAGNOSIS_REPORT.md`](reports/DIAGNOSIS_REPORT.md)에 있습니다.
+* 가장 큰 혼동은 고양이 ↔ 개(오류의 34%)입니다. 태깅한 60건 중 41.7%가 배경/잡음(특히 머리·얼굴만 보이는 구도)이었고 어두운 조명은 6.7%뿐이었습니다. 태그가 가리킨 crop 증강은 Validation에서 효과가 없었고, 오류의 75%는 증강보다 데이터 양이 필요한 유형이었습니다. 원인 분석은 [`reports/ERROR_ANALYSIS.md`](reports/ERROR_ANALYSIS.md), 진단 전체는 [`reports/DIAGNOSIS_REPORT.md`](reports/DIAGNOSIS_REPORT.md)에 있습니다.
 
 ## 리포트
 
@@ -202,7 +202,7 @@ A6-2/
 * Python 3.10 이상, PyTorch를 사용했습니다.
 * 베이스라인(`run_baselines.py`)을 딥러닝 모델보다 **먼저** 구현하고 측정했습니다 (커밋 순서로도 확인 가능).
 * 시계열은 시간순 분할, Train 전용 scaler, Look-ahead 없는 윈도우를 사용하며 시계열 증강은 적용하지 않았습니다.
-* 오차 분석의 실패 원인은 사람이 이미지를 직접 보고 태깅합니다. 코드는 원인을 자동으로 판단하지 않습니다.
+* 오차 분석의 실패 원인은 이미지를 한 장씩 직접 보고 태깅했습니다(1차 태깅: Claude, 이후 사람이 60장 모두 검토하고 2건 수정 — `error_analysis_table.csv`의 `메모` 열). 코드는 원인을 자동으로 판단하지 않습니다.
 * **모델·하이퍼파라미터·처방은 모두 Validation 성능으로 선택하고, Test는 최종 성능 측정에만 사용했습니다.** (SMA 창·EMA α·최종 RNN·Random Search 설정·증강 처방 모두 해당) 베이스라인 비교표와 Freezing 전략 비교표에 여러 모델의 Test 점수가 나오는 것은 미션이 요구한 "같은 Test 구간에서의 성능 비교"를 위한 것이며, 그 점수로 모델을 고르지는 않았습니다.
 * 문서와 그래프의 용어는 Train / Validation / Test로 통일했습니다.
 * 그래프의 한글은 `plot_style.py`가 운영체제에 맞는 한글 폰트를 자동으로 선택하여 표시합니다.

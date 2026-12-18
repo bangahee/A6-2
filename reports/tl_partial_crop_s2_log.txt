@@ -1,0 +1,28 @@
+# 실행 시각: 2026-12-18 17:39:24
+설정: {'name': 'partial_crop_s2', 'strategy': 'partial', 'aug': 'crop', 'n_train': 40, 'n_validation': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 2} | 장치: mps
+이미지 수: Train 160 | Validation 160 | Test 4000
+학습 파라미터 수: 8,395,780
+Epoch  1 | Train Loss 0.7724 Acc  73.8% | Validation Loss 0.9468 Acc  63.1%
+Epoch  2 | Train Loss 0.4115 Acc  87.5% | Validation Loss 0.7026 Acc  73.1%
+Epoch  3 | Train Loss 0.2649 Acc  92.5% | Validation Loss 0.6338 Acc  75.0%
+Epoch  4 | Train Loss 0.1654 Acc  93.8% | Validation Loss 0.6098 Acc  76.2%
+Epoch  5 | Train Loss 0.1291 Acc  95.6% | Validation Loss 0.6651 Acc  73.8%
+Epoch  6 | Train Loss 0.0735 Acc  98.1% | Validation Loss 0.6480 Acc  73.1%
+Epoch  7 | Train Loss 0.0283 Acc 100.0% | Validation Loss 0.5783 Acc  78.8%
+Epoch  8 | Train Loss 0.0164 Acc 100.0% | Validation Loss 0.5671 Acc  78.1%
+Epoch  9 | Train Loss 0.0120 Acc 100.0% | Validation Loss 0.5738 Acc  77.5%
+Epoch 10 | Train Loss 0.0102 Acc 100.0% | Validation Loss 0.5966 Acc  78.1%
+Epoch 11 | Train Loss 0.0089 Acc 100.0% | Validation Loss 0.6212 Acc  78.8%
+Epoch 12 | Train Loss 0.0067 Acc 100.0% | Validation Loss 0.6172 Acc  78.8%
+Epoch 13 | Train Loss 0.0052 Acc 100.0% | Validation Loss 0.5989 Acc  80.0%
+Epoch 14 | Train Loss 0.0040 Acc 100.0% | Validation Loss 0.5877 Acc  80.0%
+Epoch 15 | Train Loss 0.0033 Acc 100.0% | Validation Loss 0.5811 Acc  77.5%
+Epoch 16 | Train Loss 0.0029 Acc 100.0% | Validation Loss 0.5781 Acc  78.1%
+Epoch 17 | Train Loss 0.0026 Acc 100.0% | Validation Loss 0.5798 Acc  76.9%
+Epoch 18 | Train Loss 0.0024 Acc 100.0% | Validation Loss 0.5843 Acc  76.9%
+Early Stopping: 18 Epoch (최적 Epoch 8)
+train      Loss 0.0164 | 정확도 100.00%
+validation Loss 0.5671 | 정확도 78.12%
+test       Loss 0.6658 | 정확도 75.52%
+Train-Validation 정확도 격차: 21.88%p | 소요 시간 21초
+저장: figures/tl_curves_partial_crop_s2.png, reports/results/tl_partial_crop_s2.json

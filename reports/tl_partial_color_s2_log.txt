@@ -1,0 +1,29 @@
+# 실행 시각: 2026-12-18 17:38:35
+설정: {'name': 'partial_color_s2', 'strategy': 'partial', 'aug': 'color', 'n_train': 40, 'n_validation': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 2} | 장치: mps
+이미지 수: Train 160 | Validation 160 | Test 4000
+학습 파라미터 수: 8,395,780
+Epoch  1 | Train Loss 0.7205 Acc  76.9% | Validation Loss 0.9460 Acc  61.9%
+Epoch  2 | Train Loss 0.3333 Acc  90.6% | Validation Loss 0.6985 Acc  73.8%
+Epoch  3 | Train Loss 0.1753 Acc  97.5% | Validation Loss 0.6187 Acc  76.9%
+Epoch  4 | Train Loss 0.0876 Acc  99.4% | Validation Loss 0.6024 Acc  76.2%
+Epoch  5 | Train Loss 0.0506 Acc 100.0% | Validation Loss 0.6260 Acc  76.9%
+Epoch  6 | Train Loss 0.0269 Acc 100.0% | Validation Loss 0.6087 Acc  77.5%
+Epoch  7 | Train Loss 0.0139 Acc 100.0% | Validation Loss 0.5808 Acc  79.4%
+Epoch  8 | Train Loss 0.0089 Acc 100.0% | Validation Loss 0.5670 Acc  79.4%
+Epoch  9 | Train Loss 0.0059 Acc 100.0% | Validation Loss 0.5635 Acc  78.8%
+Epoch 10 | Train Loss 0.0043 Acc 100.0% | Validation Loss 0.5674 Acc  79.4%
+Epoch 11 | Train Loss 0.0033 Acc 100.0% | Validation Loss 0.5760 Acc  79.4%
+Epoch 12 | Train Loss 0.0027 Acc 100.0% | Validation Loss 0.5814 Acc  78.8%
+Epoch 13 | Train Loss 0.0023 Acc 100.0% | Validation Loss 0.5793 Acc  78.1%
+Epoch 14 | Train Loss 0.0020 Acc 100.0% | Validation Loss 0.5823 Acc  77.5%
+Epoch 15 | Train Loss 0.0018 Acc 100.0% | Validation Loss 0.5876 Acc  78.1%
+Epoch 16 | Train Loss 0.0016 Acc 100.0% | Validation Loss 0.5922 Acc  78.1%
+Epoch 17 | Train Loss 0.0014 Acc 100.0% | Validation Loss 0.5938 Acc  78.8%
+Epoch 18 | Train Loss 0.0012 Acc 100.0% | Validation Loss 0.5996 Acc  78.1%
+Epoch 19 | Train Loss 0.0012 Acc 100.0% | Validation Loss 0.6024 Acc  78.1%
+Early Stopping: 19 Epoch (최적 Epoch 9)
+train      Loss 0.0059 | 정확도 100.00%
+validation Loss 0.5635 | 정확도 78.75%
+test       Loss 0.6648 | 정확도 76.17%
+Train-Validation 정확도 격차: 21.25%p | 소요 시간 22초
+저장: figures/tl_curves_partial_color_s2.png, reports/results/tl_partial_color_s2.json

@@ -1,0 +1,31 @@
+# 실행 시각: 2026-12-18 17:38:09
+설정: {'name': 'partial_color_s1', 'strategy': 'partial', 'aug': 'color', 'n_train': 40, 'n_validation': 40, 'epochs': 100, 'patience': 10, 'batch_size': 32, 'lr_head': 0.001, 'lr_backbone': 0.0001, 'weight_decay': 0.0001, 'dropout': 0.0, 'seed': 1} | 장치: mps
+이미지 수: Train 160 | Validation 160 | Test 4000
+학습 파라미터 수: 8,395,780
+Epoch  1 | Train Loss 0.8632 Acc  58.8% | Validation Loss 1.0876 Acc  50.0%
+Epoch  2 | Train Loss 0.4467 Acc  84.4% | Validation Loss 0.8192 Acc  62.5%
+Epoch  3 | Train Loss 0.2221 Acc  96.2% | Validation Loss 0.6449 Acc  78.8%
+Epoch  4 | Train Loss 0.1192 Acc  98.1% | Validation Loss 0.5758 Acc  82.5%
+Epoch  5 | Train Loss 0.0490 Acc  99.4% | Validation Loss 0.5108 Acc  80.0%
+Epoch  6 | Train Loss 0.0250 Acc 100.0% | Validation Loss 0.4906 Acc  78.1%
+Epoch  7 | Train Loss 0.0150 Acc 100.0% | Validation Loss 0.4839 Acc  79.4%
+Epoch  8 | Train Loss 0.0108 Acc 100.0% | Validation Loss 0.4857 Acc  78.1%
+Epoch  9 | Train Loss 0.0073 Acc 100.0% | Validation Loss 0.4762 Acc  78.8%
+Epoch 10 | Train Loss 0.0054 Acc 100.0% | Validation Loss 0.4663 Acc  79.4%
+Epoch 11 | Train Loss 0.0042 Acc 100.0% | Validation Loss 0.4621 Acc  80.6%
+Epoch 12 | Train Loss 0.0035 Acc 100.0% | Validation Loss 0.4656 Acc  80.0%
+Epoch 13 | Train Loss 0.0030 Acc 100.0% | Validation Loss 0.4650 Acc  81.2%
+Epoch 14 | Train Loss 0.0027 Acc 100.0% | Validation Loss 0.4687 Acc  80.6%
+Epoch 15 | Train Loss 0.0023 Acc 100.0% | Validation Loss 0.4714 Acc  80.6%
+Epoch 16 | Train Loss 0.0018 Acc 100.0% | Validation Loss 0.4703 Acc  81.9%
+Epoch 17 | Train Loss 0.0017 Acc 100.0% | Validation Loss 0.4759 Acc  81.9%
+Epoch 18 | Train Loss 0.0016 Acc 100.0% | Validation Loss 0.4759 Acc  81.2%
+Epoch 19 | Train Loss 0.0015 Acc 100.0% | Validation Loss 0.4787 Acc  81.2%
+Epoch 20 | Train Loss 0.0014 Acc 100.0% | Validation Loss 0.4721 Acc  81.2%
+Epoch 21 | Train Loss 0.0013 Acc 100.0% | Validation Loss 0.4704 Acc  80.6%
+Early Stopping: 21 Epoch (최적 Epoch 11)
+train      Loss 0.0042 | 정확도 100.00%
+validation Loss 0.4621 | 정확도 80.62%
+test       Loss 0.5097 | 정확도 80.30%
+Train-Validation 정확도 격차: 19.38%p | 소요 시간 24초
+저장: figures/tl_curves_partial_color_s1.png, reports/results/tl_partial_color_s1.json
